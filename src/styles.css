@@ -1,0 +1,124 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0d0d0f;
+  --surface: #141418;
+  --surface2: #1c1c22;
+  --border: #2a2a35;
+  --accent: #7c6af7;
+  --accent2: #a78bfa;
+  --green: #4ade80;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  --text: #e8e8f0;
+  --text2: #9090a8;
+  --text3: #55556a;
+  /* Editor uses light theme for readability */
+  --editor-bg: #f8f7ff;
+  --editor-text: #1a1a2e;
+  --editor-border: #ddd8ff;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+}
+html, body, #root { height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.6; overflow: hidden; overscroll-behavior: none; }
+::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+button { cursor: pointer; font-family: var(--sans); }
+input, textarea { font-family: var(--sans); }
+
+/* ── Editor: light background for readability ── */
+.editor-wrap { background: var(--editor-bg); flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.editor-toolbar { background: #ede9ff; border-bottom: 1px solid var(--editor-border); display: flex; align-items: center; gap: 2px; padding: 6px 12px; flex-wrap: wrap; flex-shrink: 0; }
+.editor-toolbar button { border: none; background: transparent; color: #4a4a6a; border-radius: 5px; padding: 4px 7px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; }
+.editor-toolbar button:hover { background: #d8d0ff; color: #1a1a2e; }
+.editor-toolbar .sep { width: 1px; height: 16px; background: #c8c0f0; margin: 0 2px; }
+.editor {
+  outline: none;
+  line-height: 1.9;
+  color: var(--editor-text);
+  padding: 24px 28px;
+  flex: 1;
+  overflow-y: auto;
+  background: var(--editor-bg);
+  font-size: 14.5px;
+  font-family: var(--sans);
+}
+.editor:empty:before { content: 'Start typing your notes here… paste images with Ctrl+V or use the image button above.'; color: #aaa8cc; font-style: italic; }
+.editor h1 { font-size: 22px; font-weight: 700; margin: 18px 0 8px; color: #3d2fa0; border-bottom: 2px solid #d8d0ff; padding-bottom: 4px; }
+.editor h2 { font-size: 17px; font-weight: 600; margin: 14px 0 6px; color: #5c4fd4; }
+.editor ul, .editor ol { padding-left: 24px; margin: 6px 0; color: var(--editor-text); }
+.editor li { margin: 3px 0; }
+.editor img { max-width: 100%; border-radius: 8px; margin: 10px 0; box-shadow: 0 2px 12px rgba(0,0,0,.12); border: 1px solid var(--editor-border); }
+.editor p { margin: 4px 0; }
+.editor b, .editor strong { font-weight: 700; }
+.editor em, .editor i { font-style: italic; }
+.editor u { text-decoration: underline; }
+
+/* ── Sidebar: collapsible column on desktop, slide-over below 700px ── */
+.sidebar { width: 242px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden;
+  transition: margin-left .28s cubic-bezier(.4,0,.2,1), transform .28s cubic-bezier(.4,0,.2,1); }
+.sidebar.closed { margin-left: -243px; }
+.backdrop { display: none; }
+.mobile-topbar { display: none; }
+
+/* ── Review screen ── */
+.review-wrap { display: flex; flex-direction: column; align-items: center; height: 100%; gap: 18px; padding: 20px; }
+.review-top { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 560px; flex-shrink: 0; }
+.review-cardzone { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.review-actions { display: flex; gap: 10px; width: 100%; max-width: 560px; justify-content: center; flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); }
+.rate-btn { padding: 12px 20px; border-radius: 10px; border: none; font-weight: 700; font-size: 13px; }
+.reveal-btn { padding: 12px 28px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-weight: 600; font-size: 13px; }
+
+/* Card flip */
+.flip-card { perspective: 1000px; width: 100%; max-width: 560px; height: 220px; cursor: pointer; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.45s cubic-bezier(.4,0,.2,1); transform-style: preserve-3d; }
+.flip-inner.flipped { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; text-align: center; }
+.flip-front { background: var(--surface2); border: 1px solid var(--border); }
+.flip-back { background: #19192e; border: 1px solid #2d2d50; transform: rotateY(180deg); }
+@keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+.fade-up { animation: fadeUp 0.2s ease forwards; }
+.btn { border: none; background: transparent; color: var(--text2); border-radius: 6px; padding: 4px 7px; display: inline-flex; align-items: center; justify-content: center; transition: background .15s; cursor: pointer; }
+.btn:hover { background: var(--surface2); }
+
+.card-answer { font-size: 14px; line-height: 1.7; text-align: left; width: 100%; overflow-y: auto; max-height: 160px; }
+
+/* Practice exercise tables */
+.xwrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.xtable { border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
+.xtable th { font-family: var(--mono); font-size: 10px; letter-spacing: .5px; text-transform: uppercase; color: var(--accent2); padding: 7px 12px; border: 1px solid var(--border); background: var(--surface2); text-align: left; font-weight: 600; }
+.xtable td { padding: 6px 12px; border: 1px solid var(--border); color: var(--text); }
+.xcell { width: 110px; padding: 4px 8px; border-radius: 4px; border: 1px solid rgba(124,106,247,.45); background: rgba(124,106,247,.07); color: var(--text); font-size: 12.5px; font-family: var(--mono); outline: none; }
+.xcell:focus { border-color: var(--accent); background: rgba(124,106,247,.14); }
+
+/* ── Mobile (below ~700px) ── */
+@media (max-width: 700px) {
+  /* iOS zooms the page when a focused input's font is under 16px — override inline styles too */
+  input, textarea, .xcell, .editor { font-size: 16px !important; }
+
+  .sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 50;
+    width: min(82vw, 300px);
+    padding-top: env(safe-area-inset-top);
+    transform: translateX(-105%);
+    box-shadow: 8px 0 32px rgba(0,0,0,.5);
+  }
+  .sidebar.closed { margin-left: 0; }
+  .sidebar.open { transform: translateX(0); }
+  .backdrop { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.55); animation: fadeIn .2s ease; }
+
+  .mobile-topbar {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    padding: 8px 10px; padding-top: calc(8px + env(safe-area-inset-top));
+    background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+
+  .editor { padding: 16px 14px; }
+
+  .review-wrap { padding: 10px 12px; padding-top: calc(10px + env(safe-area-inset-top)); gap: 12px; }
+  .flip-card { height: 100%; max-height: 480px; }
+  .flip-face { padding: 20px; }
+  .card-answer { max-height: none; flex: 1; min-height: 0; }
+  .review-actions { gap: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .rate-btn, .reveal-btn { flex: 1; min-height: 58px; padding: 12px 0; font-size: 15px; }
+}
